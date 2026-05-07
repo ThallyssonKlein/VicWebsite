@@ -1,0 +1,1 @@
+quero criar um site em reactjs onde nomes são colocados pelos usuários, e todos que entram podem ver quantos votos tem cada nome e votar. vai ser hospedado na vercel, deve ser feito com reactjs.

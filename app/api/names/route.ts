@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore/lite';
 import { db } from '@/lib/firebase-server';
 import { MAX_NAME_LENGTH } from '@/lib/constants';
-import { resetScheduler } from '@/lib/reset-scheduler';
 
 const HTTP_CREATED = 201;
 const HTTP_BAD_REQUEST = 400;
@@ -26,7 +25,6 @@ export async function POST(request: Request): Promise<NextResponse> {
       createdAt: serverTimestamp(),
     });
 
-    resetScheduler.notifyNameAdded();
     return NextResponse.json({ id: docRef.id, name, votes: 0 }, { status: HTTP_CREATED });
   } catch (err: unknown) {
     console.error('[NamesRoute] failed to create name', err);

@@ -9,9 +9,10 @@ import { NameItem } from '@/components/NameItem';
 interface NameListProps {
   votedId: string | null;
   castVote: (id: string) => void;
+  clearVote: () => void;
 }
 
-export function NameList({ votedId, castVote }: NameListProps) {
+export function NameList({ votedId, castVote, clearVote }: NameListProps) {
   const [names, setNames] = useState<NameDocument[]>([]);
 
   useEffect(() => {
@@ -32,6 +33,12 @@ export function NameList({ votedId, castVote }: NameListProps) {
 
     return unsubscribe;
   }, []);
+
+  useEffect(() => {
+    if (names.length > 0 && votedId !== null && !names.some((n) => n.id === votedId)) {
+      clearVote();
+    }
+  }, [names, votedId, clearVote]);
 
   return (
     <ul className="space-y-2">

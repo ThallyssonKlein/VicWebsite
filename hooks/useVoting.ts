@@ -6,6 +6,7 @@ import { STORAGE_KEY } from '@/lib/constants';
 export interface UseVotingReturn {
   votedId: string | null;
   castVote: (id: string) => void;
+  clearVote: () => void;
 }
 
 export function useVoting(): UseVotingReturn {
@@ -21,5 +22,10 @@ export function useVoting(): UseVotingReturn {
     setVotedId(id);
   }
 
-  return { votedId, castVote };
+  function clearVote(): void {
+    localStorage.removeItem(STORAGE_KEY);
+    setVotedId(null);
+  }
+
+  return { votedId, castVote, clearVote };
 }

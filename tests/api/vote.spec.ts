@@ -1,13 +1,13 @@
 import { POST } from '@/app/api/names/[id]/vote/route';
 
-jest.mock('firebase/firestore', () => ({
+jest.mock('firebase/firestore/lite', () => ({
   doc: jest.fn(),
   getDoc: jest.fn(),
   updateDoc: jest.fn(),
   increment: jest.fn(),
 }));
 
-jest.mock('@/lib/firebase', () => ({ db: {} }));
+jest.mock('@/lib/firebase-server', () => ({ db: {} }));
 
 function makeRequest(): Request {
   return new Request('http://localhost/api/names/test-id/vote', { method: 'POST' });
@@ -15,7 +15,7 @@ function makeRequest(): Request {
 
 describe('POST /api/names/[id]/vote', () => {
   it('returns 404 when document does not exist', async () => {
-    const { doc, getDoc } = jest.requireMock('firebase/firestore');
+    const { doc, getDoc } = jest.requireMock('firebase/firestore/lite');
     doc.mockReturnValue({});
     getDoc.mockResolvedValue({ exists: () => false });
 
@@ -27,7 +27,7 @@ describe('POST /api/names/[id]/vote', () => {
   });
 
   it('returns 204 when document exists', async () => {
-    const { doc, getDoc, updateDoc, increment } = jest.requireMock('firebase/firestore');
+    const { doc, getDoc, updateDoc, increment } = jest.requireMock('firebase/firestore/lite');
     doc.mockReturnValue({});
     getDoc.mockResolvedValue({ exists: () => true });
     updateDoc.mockResolvedValue(undefined);
